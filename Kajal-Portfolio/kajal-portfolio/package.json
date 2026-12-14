@@ -1,0 +1,12 @@
+{
+  "name": "kajal-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Kajal Gupta (B.Tech CSAIML, JUET Guna) with optional protected Node.js backend.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

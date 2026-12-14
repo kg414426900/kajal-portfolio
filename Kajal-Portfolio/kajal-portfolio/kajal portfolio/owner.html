@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Owner Portal — Kajal Gupta Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="creative-bg" aria-hidden="true">
+    <div class="bg-aurora-mesh"></div>
+    <div class="bg-neural-matrix"></div>
+    <div class="bg-orb bg-orb-blue"></div>
+    <div class="bg-orb bg-orb-violet"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Back to Kajal Gupta Portfolio">
+        <span class="brand-mark" aria-hidden="true">KG</span>
+        <span class="brand-text">
+          <strong>Kajal Gupta</strong>
+          <small>Protected Owner Portal</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">Back to Portfolio</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <span class="theme-option theme-option-light">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-option theme-option-dark">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container owner-shell">
+      <div class="section-header">
+        <span class="section-eyebrow">Protected Access • Server-Side Auth</span>
+        <h1 class="section-title">Portfolio Owner Controls</h1>
+        <p class="section-subtitle">
+          Only you (authenticated with your private password) can upload or remove your Resume PDF,
+          update your profile photograph, or read contact form inbox messages. Visitors only see
+          read-only content.
+        </p>
+      </div>
+
+      <!-- Loading / Server Notice -->
+      <div id="ownerConnectionNotice" class="surface-card" hidden>
+        <h2>Backend Server Required</h2>
+        <p class="project-description">
+          Start the Node.js server using <code>node server/server.js</code> and open this page at
+          <code>http://127.0.0.1:4173/owner.html</code> to manage your resume, photo, and messages securely.
+        </p>
+      </div>
+
+      <!-- One-Time Setup Form -->
+      <section id="setupSection" class="surface-card owner-auth-card" hidden>
+        <h2>One-Time Owner Password Setup</h2>
+        <p class="project-description">
+          No owner password is set yet. Create your private password now — once created, this setup
+          locks permanently so no one else can claim owner access.
+        </p>
+
+        <form id="setupForm" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="setupPassword">Create Owner Password</label>
+            <span id="setupPassHint" class="field-hint">Use at least 8 characters.</span>
+            <input
+              type="password"
+              id="setupPassword"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              aria-describedby="setupPassHint"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="setupConfirm">Confirm Password</label>
+            <span id="setupConfirmHint" class="field-hint">Re-enter the same password.</span>
+            <input
+              type="password"
+              id="setupConfirm"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              aria-describedby="setupConfirmHint"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary">Set Owner Password &amp; Sign In</button>
+          <div id="setupStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Sign In Form -->
+      <section id="loginSection" class="surface-card owner-auth-card" hidden>
+        <h2>Owner Sign In</h2>
+        <p class="project-description">
+          Enter your owner password to manage your Resume PDF, Profile Photo, and Contact Messages.
+        </p>
+
+        <form id="loginForm" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="loginPassword">Owner Password</label>
+            <span id="loginHint" class="field-hint">Protected via scrypt hashing &amp; HttpOnly session cookie.</span>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              autocomplete="current-password"
+              aria-describedby="loginHint"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <div id="loginStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Authenticated Owner Workspace -->
+      <section id="dashboardSection" class="owner-dashboard" hidden>
+        <div class="owner-topbar surface-card">
+          <div>
+            <span class="resume-status-badge">Authenticated as Owner (Kajal Gupta)</span>
+            <p class="project-description" style="margin-top: 0.45rem;">
+              Changes saved here update the live portfolio immediately for all visitors (read-only).
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+
+        <div class="owner-grid">
+          <!-- Resume PDF Manager -->
+          <article class="surface-card owner-panel">
+            <h2>Resume PDF Manager</h2>
+            <p id="ownerResumeState" class="project-description">Checking current resume status...</p>
+
+            <div class="owner-controls">
+              <label for="ownerResumeInput" class="btn btn-primary resume-upload-btn">
+                Upload / Replace Resume PDF
+              </label>
+              <input type="file" id="ownerResumeInput" class="sr-only" accept="application/pdf,.pdf">
+
+              <a id="ownerResumePreviewLink" href="/api/resume" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
+                Preview Current PDF
+              </a>
+              <button type="button" id="ownerResumeDeleteBtn" class="btn btn-ghost btn-sm" hidden>
+                Remove Resume PDF
+              </button>
+            </div>
+            <div id="ownerResumeStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+          </article>
+
+          <!-- Profile Photo Manager -->
+          <article class="surface-card owner-panel">
+            <h2>Profile Photograph Manager</h2>
+            <div class="owner-photo-preview">
+              <img id="ownerPhotoImg" src="assets/images/profile-photo.jpg" alt="Current profile photograph">
+            </div>
+
+            <div class="owner-controls">
+              <label for="ownerPhotoInput" class="btn btn-primary resume-upload-btn">
+                Upload New Profile Photo
+              </label>
+              <input type="file" id="ownerPhotoInput" class="sr-only" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <p class="field-hint">Accepts JPG, PNG, or WebP up to 5 MB. Only you can replace this photo.</p>
+            <div id="ownerPhotoStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <!-- Personal Human Voice Greeting Studio (All 8 Slides) -->
+        <article id="voice-studio" class="surface-card owner-panel">
+          <div>
+            <h2>Human Voice Studio — Record Your Own Voice for Each Slide</h2>
+            <p id="ownerVoiceState" class="project-description">
+              Record or upload your own natural voice for any slide below. Visitors will hear ONLY your
+              real human voice (no robotic AI voice) as the portfolio auto-scrolls through each slide.
+            </p>
+          </div>
+          <div id="voiceStudioList" class="owner-messages-list"></div>
+          <div id="ownerVoiceStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+        </article>
+
+        <!-- Contact Form Inbox -->
+        <article class="surface-card owner-panel">
+          <div class="opportunities-head">
+            <div>
+              <h2>Contact Form Inbox</h2>
+              <p class="project-description">Messages submitted by recruiters and visitors on your Contact section.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshMessagesBtn">Refresh Inbox</button>
+          </div>
+          <div id="ownerMessagesList" class="owner-messages-list"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/owner.js"></script>
+</body>
+</html>

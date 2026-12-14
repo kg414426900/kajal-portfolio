@@ -1,0 +1,44 @@
+{
+  "tracks": {
+    "slide-1": {
+      "storedFile": "voice-slide-1.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-2": {
+      "storedFile": "voice-slide-2.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-3": {
+      "storedFile": "voice-slide-3.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-4": {
+      "storedFile": "voice-slide-4.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-5": {
+      "storedFile": "voice-slide-5.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-6": {
+      "storedFile": "voice-slide-6.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-7": {
+      "storedFile": "voice-slide-7.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    },
+    "slide-8": {
+      "storedFile": "voice-slide-8.mp3",
+      "mimeType": "audio/mpeg",
+      "updatedAt": "2026-12-03T12:34:07.936987+00:00"
+    }
+  }
+}

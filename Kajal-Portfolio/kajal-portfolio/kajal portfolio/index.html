@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Kajal Gupta — Software Developer &amp; AI/ML Enthusiast | Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Kajal Gupta, B.Tech Computer Science and Artificial Intelligence & Machine Learning (CSAIML) student at JUET, Guna. Explore skills, Arduino robotics videos, Career Catalyst, and certificates."
+  >
+  <meta name="author" content="Kajal Gupta">
+  <meta property="og:title" content="Kajal Gupta — Software Developer &amp; AI/ML Enthusiast">
+  <meta
+    property="og:description"
+    content="B.Tech CSAIML undergraduate portfolio featuring web development, Python &amp; C++, Arduino robotics demonstrations, and AI certifications."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="creative-bg" aria-hidden="true">
+    <div class="bg-aurora-mesh"></div>
+    <div class="bg-neural-matrix"></div>
+    <div class="bg-orb bg-orb-blue"></div>
+    <div class="bg-orb bg-orb-violet"></div>
+    <div class="bg-orb bg-orb-cyan"></div>
+    <div class="bg-ai-core">
+      <svg class="ai-core-svg" viewBox="0 0 800 800" fill="none">
+        <defs>
+          <linearGradient id="aiRingGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent-blue)" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="var(--accent-indigo)" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="var(--accent-violet)" stop-opacity="0.55" />
+          </linearGradient>
+          <linearGradient id="aiRingGradB" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent-violet)" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="var(--accent-blue)" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+
+        <!-- Outer segmented AI telemetry circle -->
+        <g class="ai-spin-cw">
+          <circle cx="400" cy="400" r="356" stroke="url(#aiRingGradA)" stroke-width="1.5" stroke-dasharray="18 14 6 14" />
+          <circle cx="400" cy="400" r="334" stroke="url(#aiRingGradB)" stroke-width="1" stroke-dasharray="90 36 24 36" opacity="0.7" />
+          <circle cx="400" cy="44" r="5" fill="var(--accent-blue)" opacity="0.8" />
+          <circle cx="756" cy="400" r="4.5" fill="var(--accent-violet)" opacity="0.8" />
+          <circle cx="400" cy="756" r="5" fill="var(--accent-indigo)" opacity="0.8" />
+          <circle cx="44" cy="400" r="4.5" fill="var(--accent-blue)" opacity="0.75" />
+        </g>
+
+        <!-- Middle neural orbit circle with connected nodes -->
+        <g class="ai-spin-ccw">
+          <circle cx="400" cy="400" r="258" stroke="url(#aiRingGradB)" stroke-width="1.4" stroke-dasharray="6 10" />
+          <circle cx="400" cy="400" r="226" stroke="var(--accent-indigo)" stroke-width="1" stroke-dasharray="140 50" opacity="0.45" />
+          <line x1="400" y1="142" x2="623" y2="529" stroke="var(--accent-blue)" stroke-width="0.9" opacity="0.22" />
+          <line x1="623" y1="529" x2="177" y2="529" stroke="var(--accent-violet)" stroke-width="0.9" opacity="0.22" />
+          <line x1="177" y1="529" x2="400" y2="142" stroke="var(--accent-indigo)" stroke-width="0.9" opacity="0.22" />
+          <circle cx="400" cy="142" r="6" fill="var(--accent-blue)" opacity="0.85" />
+          <circle cx="623" cy="529" r="6" fill="var(--accent-violet)" opacity="0.85" />
+          <circle cx="177" cy="529" r="6" fill="var(--accent-indigo)" opacity="0.85" />
+        </g>
+
+        <!-- Inner AI core orbit & neural core halo -->
+        <g class="ai-spin-fast">
+          <circle cx="400" cy="400" r="144" stroke="url(#aiRingGradA)" stroke-width="1.6" stroke-dasharray="42 18 12 18" />
+          <circle cx="400" cy="256" r="4" fill="var(--accent-blue)" opacity="0.9" />
+          <circle cx="544" cy="400" r="4" fill="var(--accent-violet)" opacity="0.9" />
+        </g>
+
+        <circle class="ai-core-halo" cx="400" cy="400" r="82" stroke="url(#aiRingGradA)" stroke-width="1.2" opacity="0.55" />
+        <circle class="ai-core-halo" cx="400" cy="400" r="34" fill="url(#aiRingGradA)" opacity="0.18" />
+      </svg>
+    </div>
+    <div class="bg-cursor-glow" id="bgCursorGlow"></div>
+  </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       SITE HEADER & NAVIGATION
+       ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#ai-intro-slide" class="brand" aria-label="Kajal Gupta — Back to top">
+        <span class="brand-mark" aria-hidden="true" id="brandMark">KG</span>
+        <span class="brand-text">
+          <strong id="brandName">Kajal Gupta</strong>
+          <small id="brandTagline">CSAIML • Portfolio</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul id="navMenu" class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#opportunities">Opportunities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+        >
+          <span class="theme-option theme-option-light">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-option theme-option-dark">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         OPENING SLIDE: AI ROBOT GREETING & PORTFOLIO BRIEFING
+         ==================================================================== -->
+    <section id="ai-intro-slide" class="ai-intro-slide" aria-label="AI Robot Introduction">
+      <div class="container ai-intro-grid">
+        <div class="ai-robot-stage" id="aiRobotStage">
+          <div class="robot-speech-bubble" id="robotSpeechBubble" role="status" aria-live="polite">
+            <span class="speech-tag">AI ROBOT</span>
+            <p id="robotSpeechText">Hey! Hello! Welcome to Kajal Gupta's portfolio — let's explore it together!</p>
+          </div>
+          <div class="robot-halo-ring" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="ai-robot-trigger"
+            id="aiRobotBtn"
+            aria-label="Click to hear AI robot greet visitors in English"
+          >
+            <svg class="ai-robot-svg" viewBox="0 0 320 340" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="robotBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent-blue)" />
+                  <stop offset="100%" stop-color="var(--accent-violet)" />
+                </linearGradient>
+                <linearGradient id="robotShellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+              </defs>
+
+              <!-- Soft ground shadow -->
+              <ellipse class="robot-shadow" cx="160" cy="316" rx="68" ry="11" fill="var(--accent-blue)" opacity="0.22" />
+
+              <g class="robot-float">
+                <!-- Antenna -->
+                <line x1="160" y1="54" x2="160" y2="28" stroke="url(#robotBodyGrad)" stroke-width="4" stroke-linecap="round" />
+                <circle class="robot-antenna-pulse" cx="160" cy="22" r="7" fill="var(--accent-blue)" />
+
+                <!-- Head -->
+                <rect x="92" y="54" width="136" height="92" rx="30" fill="var(--bg-surface)" stroke="url(#robotBodyGrad)" stroke-width="3.5" />
+                <!-- Visor -->
+                <rect x="108" y="74" width="104" height="50" rx="18" fill="#060b18" stroke="var(--accent-blue)" stroke-width="1.5" />
+                <!-- Eyes & Animated Speaking Mouth -->
+                <g class="robot-eyes">
+                  <circle cx="138" cy="96" r="8.5" fill="var(--accent-blue)" />
+                  <circle cx="182" cy="96" r="8.5" fill="var(--accent-violet)" />
+                  <circle cx="140" cy="94" r="2.5" fill="#ffffff" />
+                  <circle cx="184" cy="94" r="2.5" fill="#ffffff" />
+                </g>
+                <path class="robot-mouth" d="M145 111 Q160 119 175 111" stroke="var(--accent-blue)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+                <!-- Ears / Audio Nodes -->
+                <rect x="78" y="84" width="12" height="32" rx="6" fill="url(#robotBodyGrad)" />
+                <rect x="230" y="84" width="12" height="32" rx="6" fill="url(#robotBodyGrad)" />
+
+                <!-- Neck -->
+                <rect x="142" y="146" width="36" height="14" rx="5" fill="var(--accent-indigo)" opacity="0.7" />
+
+                <!-- Left Presenting Arm (Waving) -->
+                <g class="robot-arm-wave">
+                  <path d="M98 178 C66 172 52 146 58 118" stroke="url(#robotBodyGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+                  <circle cx="58" cy="116" r="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="3" />
+                </g>
+
+                <!-- Right Arm -->
+                <path d="M222 178 C248 186 256 218 248 242" stroke="url(#robotBodyGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+                <circle cx="247" cy="244" r="11" fill="var(--bg-surface)" stroke="var(--accent-violet)" stroke-width="3" />
+
+                <!-- Torso -->
+                <rect x="98" y="160" width="124" height="106" rx="28" fill="var(--bg-surface)" stroke="url(#robotBodyGrad)" stroke-width="3.5" />
+                <!-- Chest AI Core -->
+                <circle class="robot-core-pulse" cx="160" cy="212" r="26" fill="url(#robotBodyGrad)" opacity="0.22" />
+                <circle cx="160" cy="212" r="17" stroke="url(#robotBodyGrad)" stroke-width="2.5" stroke-dasharray="14 6" />
+                <circle cx="160" cy="212" r="7" fill="var(--accent-blue)" />
+
+                <!-- Hover Thrusters -->
+                <rect x="118" y="266" width="32" height="16" rx="8" fill="url(#robotBodyGrad)" />
+                <rect x="170" y="266" width="32" height="16" rx="8" fill="url(#robotBodyGrad)" />
+                <ellipse class="robot-thruster" cx="134" cy="292" rx="12" ry="6" fill="var(--accent-blue)" opacity="0.45" />
+                <ellipse class="robot-thruster" cx="186" cy="292" rx="12" ry="6" fill="var(--accent-violet)" opacity="0.45" />
+              </g>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm robot-voice-btn" id="robotSpeakBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="robotSpeakLabel">Start Voice Portfolio Tour</span>
+          </button>
+        </div>
+
+        <div class="surface-card ai-briefing-card">
+          <div class="ai-briefing-head">
+            <span class="status-pill ai-badge-inline">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>AI Assistant • Live Portfolio Briefing</span>
+            </span>
+            <button type="button" class="btn btn-ghost btn-sm" id="replayIntroBtn">
+              Replay Intro
+            </button>
+          </div>
+
+          <p class="ai-greeting-line" id="aiGreetingLine">
+            "Hey! Hello! Welcome to Kajal Gupta's portfolio — let's explore it together!"
+          </p>
+          <h2 class="ai-speaker-name" id="aiSpeakerName">Kajal Gupta</h2>
+          <p class="ai-speaker-role" id="aiSpeakerRole">Software Developer &amp; AI/ML Enthusiast</p>
+
+          <ul class="ai-briefing-list" id="aiBriefingList" aria-live="polite">
+            <!-- Populated and animated from js/content.js -->
+          </ul>
+
+          <div class="ai-intro-actions">
+            <a href="#hero" class="btn btn-primary">
+              <span>Scroll to Full Portfolio</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"></path>
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary">Projects</a>
+            <a href="#resume" class="btn btn-ghost">Resume</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#hero" class="scroll-cue" aria-label="Scroll down to view full portfolio">
+        <span>Scroll down to explore everything</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill" id="heroStatusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Internship Opportunities • Second Year, Third Semester</span>
+          </div>
+
+          <h1 class="hero-heading" id="heroHeading">Hi, I'm Kajal Gupta.</h1>
+          <p class="hero-subtitle" id="heroSubtitle">Software Developer &amp; AI/ML Enthusiast.</p>
+
+          <div class="hero-intro" id="heroIntro">
+            <p>
+              I am a Computer Science and Artificial Intelligence &amp; Machine Learning undergraduate
+              student passionate about software development, web technologies, and artificial intelligence.
+            </p>
+            <p>
+              I enjoy learning new technologies, exploring innovative ideas, and transforming concepts
+              into practical projects.
+            </p>
+            <p>
+              I believe in continuous learning, creativity, and building technology that makes a
+              meaningful difference.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#resume" class="btn btn-secondary" id="heroResumeBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-meta-strip" id="heroMetaStrip">
+            <div class="meta-chip">
+              <span class="meta-label">Location</span>
+              <strong>Indore, Madhya Pradesh, India</strong>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">University</span>
+              <strong>JUET, Guna (B.Tech CSAIML)</strong>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">Career Aspirations</span>
+              <strong>Google · Microsoft · Amazon</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-portrait-col" aria-label="Profile Photograph and Quick Snapshot">
+          <div class="portrait-card">
+            <div class="portrait-frame-wrap">
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <figure class="portrait-figure">
+                <img
+                  id="profilePhoto"
+                  src="assets/images/profile-photo.jpg"
+                  alt="Portrait photograph of Kajal Gupta, B.Tech CSAIML undergraduate student"
+                  width="540"
+                  height="720"
+                  fetchpriority="high"
+                >
+              </figure>
+            </div>
+
+            <div class="portrait-caption">
+              <div>
+                <strong id="cardName">Kajal Gupta</strong>
+                <span id="cardRole">B.Tech CSAIML • 2nd Year, 3rd Sem</span>
+              </div>
+              <div class="portrait-links">
+                <a
+                  href="https://github.com/kg414426900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-link"
+                  aria-label="Kajal Gupta on GitHub"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"></path>
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/kajal-gupta-7a48ba375"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-link"
+                  aria-label="Kajal Gupta on LinkedIn"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT ME SECTION
+         ==================================================================== -->
+    <section id="about" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title">Building Foundations in Software &amp; AI</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="surface-card about-prose-card" id="aboutProse">
+            <!-- Populated cleanly from js/content.js -->
+          </article>
+
+          <aside class="about-facts-grid" id="aboutFacts" aria-label="Academic and Personal Snapshot">
+            <!-- Populated cleanly from js/content.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECHNICAL SKILLS SECTION
+         ==================================================================== -->
+    <section id="skills" class="section reveal-section">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-eyebrow">02 / Technical Skills</span>
+            <h2 class="section-title">Core Technologies &amp; Foundations</h2>
+            <p class="section-subtitle">
+              Click any category or skill pill to inspect how I apply it across coursework and projects.
+            </p>
+          </div>
+          <div id="skillFilterBar" class="filter-group" role="group" aria-label="Filter skills by category"></div>
+        </div>
+
+        <div id="skillDetailBanner" class="skill-detail-banner" aria-live="polite">
+          <span class="detail-badge">Skill Focus</span>
+          <p id="skillDetailText">Select any skill card item below to preview its learning focus.</p>
+        </div>
+
+        <div id="skillsGrid" class="skills-grid">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECTS SECTION
+         ==================================================================== -->
+    <section id="projects" class="section reveal-section">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-eyebrow">03 / Projects</span>
+            <h2 class="section-title">Practical Projects &amp; Prototypes</h2>
+            <p class="section-subtitle">
+              Hardware experimentation and collaborative web concepts built during my academic journey.
+            </p>
+          </div>
+          <div id="projectFilterBar" class="filter-group" role="group" aria-label="Filter projects"></div>
+        </div>
+
+        <div id="projectsContainer" class="projects-stack">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CERTIFICATES SECTION
+         ==================================================================== -->
+    <section id="certificates" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 / Certificates &amp; Credentials</span>
+          <h2 class="section-title">Verified Learning Milestones</h2>
+          <p class="section-subtitle">
+            Click any certificate card to view the full-resolution credential in the lightbox preview.
+          </p>
+        </div>
+
+        <div id="certificatesGrid" class="certificates-grid">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DYNAMIC GROWTH SECTIONS (INTERNSHIPS / HACKATHONS / ACHIEVEMENTS / COURSES)
+         Automatically appear when entries are added in js/content.js
+         ==================================================================== -->
+    <div id="futureGrowthMount"></div>
+
+    <!-- ====================================================================
+         EDUCATION SECTION
+         ==================================================================== -->
+    <section id="education" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">05 / Education</span>
+          <h2 class="section-title">Academic Background</h2>
+        </div>
+
+        <div id="educationTimeline" class="education-timeline">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RESUME SECTION (STRUCTURED & READY TO ACTIVATE)
+         ==================================================================== -->
+    <section id="resume" class="section reveal-section">
+      <div class="container">
+        <div id="resumeCard" class="surface-card resume-card">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERNSHIP & CAREER OPPORTUNITIES SECTION
+         ==================================================================== -->
+    <section id="opportunities" class="section reveal-section">
+      <div class="container">
+        <div id="opportunitiesMount" class="surface-card opportunities-card">
+          <!-- Rendered dynamically from js/content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTION
+         ==================================================================== -->
+    <section id="contact" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">06 / Contact</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">
+            Reach out for internships, hackathons, technical collaborations, or project discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="surface-card contact-info-card" id="contactInfoCard">
+            <!-- Populated from js/content.js -->
+          </aside>
+
+          <form id="contactForm" class="surface-card contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contactName">Name</label>
+                <span id="nameHint" class="field-hint">Enter your full name (minimum 2 characters).</span>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  required
+                  minlength="2"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  aria-describedby="nameHint"
+                  aria-errormessage="nameError"
+                >
+                <div id="nameError" class="error-msg">
+                  <span aria-hidden="true">!</span> Please enter your name (at least 2 characters).
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactEmail">Email</label>
+                <span id="emailHint" class="field-hint">Format: name@example.com</span>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  aria-describedby="emailHint"
+                  aria-errormessage="emailError"
+                >
+                <div id="emailError" class="error-msg">
+                  <span aria-hidden="true">!</span> Please enter a valid email address.
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contactSubject">Subject</label>
+              <span id="subjectHint" class="field-hint">Brief topic (at least 3 characters).</span>
+              <input
+                type="text"
+                id="contactSubject"
+                name="subject"
+                required
+                minlength="3"
+                placeholder="e.g., Internship Opportunity / Project Collaboration"
+                aria-describedby="subjectHint"
+                aria-errormessage="subjectError"
+              >
+              <div id="subjectError" class="error-msg">
+                <span aria-hidden="true">!</span> Please enter a subject (at least 3 characters).
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <span id="messageHint" class="field-hint">Share your note (minimum 10 characters).</span>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="5"
+                required
+                minlength="10"
+                placeholder="Hello Kajal, I would like to connect regarding..."
+                aria-describedby="messageHint"
+                aria-errormessage="messageError"
+              ></textarea>
+              <div id="messageError" class="error-msg">
+                <span aria-hidden="true">!</span> Please write a message of at least 10 characters.
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <p class="form-disclaimer" id="formBackendHint">
+                Sends directly to the portfolio backend when running with Node.js (or prepares an
+                email draft to <strong>kg414426@gmail.com</strong> in static mode).
+              </p>
+            </div>
+
+            <div id="formStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footerYear">2026</span> Kajal Gupta • Indore, Madhya Pradesh, India</p>
+      <div class="footer-links">
+        <a href="mailto:kg414426@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/kajal-gupta-7a48ba375" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/kg414426900" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="owner.html">Owner Portal</a>
+        <a href="#ai-intro-slide">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       LIGHTBOX MODAL DIALOG (Certificates, Photos & Expanded Video)
+       ==================================================================== -->
+  <dialog id="mediaLightbox" class="media-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-kicker" id="lightboxKicker">Preview</span>
+        <h2 id="lightboxTitle" class="dialog-title">Media Preview</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary btn-sm" aria-label="Close preview dialog">
+          Close (Esc)
+        </button>
+      </form>
+    </div>
+    <div id="lightboxBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- ==================================================================
+       OWNER-ONLY AUTH DIALOG (Locks Resume & Photo Uploads to Kajal Only)
+       ================================================================== -->
+  <dialog id="ownerAuthDialog" class="media-dialog" closedby="any" aria-labelledby="ownerDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-kicker">Owner-Only Access</span>
+        <h2 id="ownerDialogTitle" class="dialog-title">Unlock Resume &amp; Photo Upload</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary btn-sm" aria-label="Close owner login dialog">
+          Close (Esc)
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-meta-note" id="ownerDialogNote">
+        Only Kajal Gupta can upload or replace the Resume PDF and Profile Photograph.
+      </p>
+
+      <form id="inlineOwnerSetupForm" class="contact-form" hidden novalidate>
+        <div class="form-field">
+          <label for="inlineSetupPass">Create Your Owner Password (One-Time Setup)</label>
+          <span class="field-hint">Minimum 8 characters. Once set, no one else can claim this password.</span>
+          <input type="password" id="inlineSetupPass" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="form-field">
+          <label for="inlineSetupConfirm">Confirm Owner Password</label>
+          <input type="password" id="inlineSetupConfirm" required minlength="8" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Set Password &amp; Unlock Uploads</button>
+        <div id="inlineSetupStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+      </form>
+
+      <form id="inlineOwnerLoginForm" class="contact-form" hidden novalidate>
+        <div class="form-field">
+          <label for="inlineLoginPass">Enter Owner Password</label>
+          <span class="field-hint">Protected on the Node.js backend via scrypt + HttpOnly session cookie.</span>
+          <input type="password" id="inlineLoginPass" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Unlock Owner Uploads</button>
+        <div id="inlineLoginStatus" class="form-status" hidden role="status" aria-live="polite"></div>
+      </form>
+
+      <div id="inlineOwnerOfflineMsg" class="form-status is-error" hidden>
+        Backend server is not running. Start <code>node server/server.js</code> and open
+        <code>http://127.0.0.1:4173</code> so owner authentication and uploads work securely.
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-banner">
+      JavaScript is disabled in your browser. Core profile details remain visible, while dynamic sections
+      (Projects, Certificates, Skills, and Lightbox) require JavaScript enabled.
+    </div>
+  </noscript>
+
+  <!-- Floating Guided Voice Tour Controls -->
+  <aside id="voiceTourBar" class="voice-tour-bar" hidden aria-label="Voice Portfolio Tour Controls">
+    <div class="voice-tour-meta">
+      <strong id="voiceTourTitle">Presenting Portfolio</strong>
+      <span id="voiceTourProgress">Slide 1 / 8</span>
+    </div>
+    <div class="voice-tour-controls">
+      <button type="button" class="btn btn-secondary btn-sm" id="voiceTourPauseBtn">Pause</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="voiceTourNextBtn">Next Slide</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="voiceTourStopBtn">Stop Tour</button>
+    </div>
+  </aside>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
